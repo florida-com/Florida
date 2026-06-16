@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Florida - مولد الكلمات</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        /* قسم Florida الترحيبي */
+        .florida-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .florida-title {
+            font-size: 80px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .florida-sub {
+            font-size: 22px;
+            color: #ddd;
+            margin: 10px 0 20px;
+        }
+
+        /* صور فلوريدا - سلايدر */
+        .slideshow-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        .slideshow-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: none;
+            animation: fade 1.5s ease;
+        }
+
+        .slideshow-container img.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* باقي الأزرار والمحتوى */
+        .generator-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 22px;
+            background: linear-gradient(45deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 210, 0, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 35px rgba(255, 210, 0, 0.5);
+        }
+
+        textarea {
+            width: 95%;
+            height: 350px;
+            font-size: 16px;
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            color: #222;
+            margin-top: 20px;
+            direction: ltr;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+
+        .info {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #aaa;
+        }
+        .info span {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .florida-title { font-size: 50px; }
+            .slideshow-container img { height: 250px; }
+            button { font-size: 18px; padding: 14px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- قسم Florida -->
+    <div class="florida-section">
+        <div class="florida-title">🌴 Florida</div>
+        <div class="florida-sub">☀️ Sunshine State • مدينة الشمس</div>
+
+        <!-- سلايدر صور فلوريدا -->
+        <div class="slideshow-container">
+            <img src="https://images.unsplash.com/photo-1528825871115-3581a5387919?w=800" alt="Florida Beach" class="active">
+            <img src="https://images.unsplash.com/photo-1582388625471-4ee7bf71e81b?w=800" alt="Miami Skyline">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800" alt="Florida Coast">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800" alt="Everglades">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800" alt="Florida Sunset">
+        </div>
+    </div>
+
+    <!-- قسم توليد الكلمات -->
+    <div class="generator-section">
+        <h2 style="margin-bottom:10px;">📝 مولد 1000 كلمة عشوائية</h2>
+        <button onclick="generateWords()">🔄 اضغط لتوليد 1000 كلمة</button>
+        <br>
+        <textarea id="output" readonly></textarea>
+        <p class="info">✅ عدد الكلمات: <span id="count">0</span> | كلمات عربي + إنجليزي</p>
+    </div>
+
+    <script>
+        // ====== سلايدر صور فلوريدا ======
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slideshow-container img');
+
+        function showSlides() {
+            slides.forEach(img => img.classList.remove('active'));
+            slideIndex = (slideIndex + 1) % slides.length;
+            slides[slideIndex].classList.add('active');
+            setTimeout(showSlides, 4000); // تغيير كل 4 ثواني
+        }
+        showSlides();
+
+        // ====== مولد الكلمات ======
+        function generateWords() {
+            const arabicWords = [
+                "كتاب", "قلم", "بيت", "سيارة", "شمس", "قمر", "نجم", "بحر", "جبل", "وادي",
+                "ورد", "زهرة", "شجرة", "تفاح", "موز", "عنب", "ليمون", "برتقال", "رمان", "مانجو",
+                "طائر", "أسد", "نمر", "فيل", "غراب", "عصفور", "سمكة", "حوت", "دلفين", "سلحفاة",
+                "ماء", "نار", "ريح", "تراب", "ذهب", "فضة", "حديد", "نحاس", "فولاذ", "زجاج",
+                "خبز", "حليب", "عسل", "زيت", "ملح", "سكر", "قهوة", "شاي", "عصير", "مرق",
+                "ثوب", "قميص", "بنطال", "حذاء", "جورب", "قبعة", "نظارة", "ساعة", "خاتم", "عقد",
+                "مسجد", "كنيسة", "مدرسة", "جامعة", "مستشفى", "مكتبة", "سوق", "مطعم", "فندق", "حديقة",
+                "صديق", "جيران", "عائلة", "أم", "أب", "أخ", "أخت", "عم", "خال", "ابن"
+            ];
+
+            const englishWords = [
+                "book", "pen", "house", "car", "sun", "moon", "star", "sea", "mountain", "valley",
+                "rose", "flower", "tree", "apple", "banana", "grape", "lemon", "orange", "pomegranate", "mango",
+                "bird", "lion", "tiger", "elephant", "crow", "sparrow", "fish", "whale", "dolphin", "turtle",
+                "water", "fire", "wind", "earth", "gold", "silver", "iron", "copper", "steel", "glass",
+                "bread", "milk", "honey", "oil", "salt", "sugar", "coffee", "tea", "juice", "broth",
+                "shirt", "pants", "shoe", "sock", "hat", "glasses", "watch", "ring", "necklace", "bracelet"
+            ];
+
+            const allWords = [...arabicWords, ...englishWords];
+            const total = 1000;
+            let result = [];
+
+            for (let i = 0; i < total; i++) {
+                const randomIndex = Math.floor(Math.random() * allWords.length);
+                result.push(allWords[randomIndex]);
+            }
+
+            document.getElementById("output").value = result.join("\n");
+            document.getElementById("count").textContent = result.length;
+        }
+
+        // توليد أول مرة عند فتح الصفحة
+        window.onload = generateWords;
+    </script>
+
+</body>
+</html>
